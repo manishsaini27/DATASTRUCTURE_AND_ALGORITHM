@@ -59,15 +59,26 @@ public:
 
         }
     }
-    void deleeAthead() {
+    void deleteAthead() {
         if(size==0) {
             cout<<"List is empty";
             return;
         }
         head = head->next;
-        head->prev = NULL;
+        if(head !=NULL) head->prev = NULL;
+        if(head==NULL) tail = NULL;
+
         size--;
     } 
+    void deleteAtTail() {
+        if(size==0){
+            cout<<"List is Empty";
+            return;
+        }else if(size==1) {
+            deleteAthead();
+            return;
+        }
+    }
     void display() {
         Node* temp = head;
         while(temp != NULL) {
