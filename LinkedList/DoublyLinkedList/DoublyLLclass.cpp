@@ -70,13 +70,70 @@ public:
 
         size--;
     } 
-    void deleteAtTail() {
-        if(size==0){
-            cout<<"List is Empty";
+    
+
+    void deleteAtTail(){
+        if(size==0) {
+            cout<<"List id Empty!";
             return;
-        }else if(size==1) {
+        }
+        else if(size==1) {
             deleteAthead();
             return;
+        }
+        Node* temp = tail->prev;
+        temp->next = NULL;
+        tail = temp;
+        size--;
+    }
+    void deleteAtIdx(int idx) {
+        if(size==0){
+            cout<<"List is empty!";
+            return;
+
+        }else if(idx<0 || idx>=size){
+            cout<<"Invalid Index";
+            return;
+        }
+        else if(idx==0) return deleteAthead();
+        else if (idx==size-1) return deleteAtTail();
+        else{
+            Node* temp = head;
+            for(int i=1;i<=idx-1; i++) {
+                temp = temp->next;
+            }
+            temp->next = temp->next->next;
+            temp->next->prev = temp;
+            size--;
+        }
+
+    }
+
+    int getAtIdx(int idx) {
+        if(idx<0 || idx>=size){
+            cout<<"Invalid Index";
+            return -1;
+        }
+        else if(idx==0) return head->val;
+        else if(idx==size-1) return tail->val;
+        else{
+            if(idx<size/2) {
+                Node* temp = head;
+                for(int i=1; i<=idx; i++) {
+                temp = temp->next;
+                }
+                return temp->val;
+            }
+            else{ //idx > size/2
+                Node* temp = tail;
+                for(int i =1; i<size-idx;i++) {
+                    temp = temp->prev;
+
+                }
+                return temp->val;
+
+                     
+            }
         }
     }
     void display() {
@@ -100,6 +157,10 @@ int main() {
     list.display();
     list.insertAtidx(2,89);
     list.display();
+    list.deleteAtTail();
+    list.display();
+    cout<<list.getAtIdx(2);
+
 
     
 
